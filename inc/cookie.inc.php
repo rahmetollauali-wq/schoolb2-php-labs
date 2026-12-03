@@ -6,26 +6,28 @@ if (isset($_COOKIE['visitCounter'])) {
     $visitCounter = (int) $_COOKIE['visitCounter'];
 }
 
-$visitCounter++;
-
 // Последнее посещение до текущего запроса.
 $lastVisit = '';
+$lastVisitTimestamp = 0;
 if (isset($_COOKIE['lastVisit']) && $_COOKIE['lastVisit'] !== '') {
-    $lastVisit = date('d-m-Y H:i:s', (int) $_COOKIE['lastVisit']);
+    $lastVisitTimestamp = (int) $_COOKIE['lastVisit'];
+    $lastVisit = date('d-m-Y H:i:s', $lastVisitTimestamp);
 }
 
 $cookieExpires = time() + 60 * 60 * 24 * 30;
 
-// Счётчик обновляем при каждом запросе, иначе F5 не увеличивал бы число визитов.
-setcookie('visitCounter', (string) $visitCounter, [
-    'expires' => $cookieExpires,
-    'path' => '/',
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
+// Новый визит — это первый заход за день. Переходы по меню и F5
+// в течение дня не увеличивают счётчик и не перезаписывают cookie.
+if ($lastVisitTimestamp === 0 || date('d-m-Y', $lastVisitTimestamp) !== date('d-m-Y')) {
+    $visitCounter++;
 
-// Отметку последнего посещения обновляем не чаще одного раза в день.
-if (!isset($_COOKIE['lastVisit']) || date('d-m-Y', (int) $_COOKIE['lastVisit']) != date('d-m-Y')) {
+    setcookie('visitCounter', (string) $visitCounter, [
+        'expires' => $cookieExpires,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+
     setcookie('lastVisit', (string) time(), [
         'expires' => $cookieExpires,
         'path' => '/',

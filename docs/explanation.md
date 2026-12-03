@@ -13,36 +13,25 @@ $visitCounter = 0;                         // значение по умолча
 if (isset($_COOKIE['visitCounter'])) {     // cookie уже приходила?
     $visitCounter = (int) $_COOKIE['visitCounter'];
 }
-$visitCounter++;                           // +1 визит
 
 $lastVisit = '';
+$lastVisitTimestamp = 0;
 if (isset($_COOKIE['lastVisit'])) {        // была ли предыдущая дата?
-    $lastVisit = date('d-m-Y H:i:s', (int) $_COOKIE['lastVisit']);
+    $lastVisitTimestamp = (int) $_COOKIE['lastVisit'];
+    $lastVisit = date('d-m-Y H:i:s', $lastVisitTimestamp);
 }
 
-// Запоминаем новое значение счётчика
-setcookie('visitCounter', (string) $visitCounter, [
-    'expires' => time() + 60 * 60 * 24 * 30,
-    'path' => '/',
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
-```
+// Новый визит — только первый заход за день
+if ($lastVisitTimestamp === 0 || date('d-m-Y', $lastVisitTimestamp) !== date('d-m-Y')) {
+    $visitCounter++;                       // +1 один раз в день
 
-`(int)` защищает от строки вроде `abc` в cookie. `HttpOnly` не даёт JavaScript
-прочитать cookie, `SameSite=Lax` уменьшает риск CSRF.
+    setcookie('visitCounter', (string) $visitCounter, [
+        'expires' => time() + 60 * 60 * 24 * 30,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 
-### Почему счётчик обновляется каждый раз
-
-Если поставить `setcookie('visitCounter', ...)` внутрь условия «раз в день»,
-то после первого визита в cookie останется, например, `1`. При каждом `F5`
-скрипт будет читать `1`, прибавлять единицу и снова получать `2` — число
-перестанет расти. Поэтому счётчик сохраняется при каждом запросе.
-
-### Условие «раз в день»
-
-```php
-if (!isset($_COOKIE['lastVisit']) || date('d-m-Y', (int) $_COOKIE['lastVisit']) != date('d-m-Y')) {
     setcookie('lastVisit', (string) time(), [
         'expires' => time() + 60 * 60 * 24 * 30,
         'path' => '/',
@@ -52,8 +41,30 @@ if (!isset($_COOKIE['lastVisit']) || date('d-m-Y', (int) $_COOKIE['lastVisit']) 
 }
 ```
 
+`(int)` защищает от строки вроде `abc` в cookie. `HttpOnly` не даёт JavaScript
+прочитать cookie, `SameSite=Lax` уменьшает риск CSRF.
+
+### Почему счётчик не растёт при каждом клике
+
+Увеличение и запись cookie находятся внутри условия «новый день». Поэтому
+при переходах по меню и нажатии `F5` в течение дня не меняются ни число,
+ни cookie. Счётчик увеличится только на следующий день.
+
+Если увеличивать `visitCounter` при каждом запросе, число будет расти на каждой
+странице: 24, 25, 26… Именно это и было ошибкой в первой версии.
+
+### Условие «раз в день»
+
+```php
+if ($lastVisitTimestamp === 0 || date('d-m-Y', $lastVisitTimestamp) !== date('d-m-Y')) {
+    // ...
+}
+```
+
 `time()` — текущая временная метка в секундах. `date('d-m-Y', ...)` сравнивает
 только дату, без времени, поэтому отметка обновляется один раз в сутки.
+Проверка `$lastVisitTimestamp === 0` нужна для самого первого захода, когда
+cookie `lastVisit` ещё не существует.
 
 ## 2. Журнал: одна строка на один запрос
 
