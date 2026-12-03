@@ -1,0 +1,9 @@
+{
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "php.validate.executablePath": "C:/Users/user/AppData/Local/Programs/PHP/current/php.exe",
+  "php.executablePath": "C:/Users/user/AppData/Local/Programs/PHP/current/php.exe",
+  "php.suggest.basic": false,
+  "intelephense.environment.phpVersion": "8.3.0",
+  "intelephense.files.maxSize": 5000000
+}

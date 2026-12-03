@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="187" height="29" viewBox="0 0 187 29" role="img" aria-label="Супер-мега сайт">
+  <rect x="0" y="1" width="28" height="27" rx="5" fill="#2A4F6F"/>
+  <path d="M7 21V8h3.2l4.1 7.4L18.4 8h3.1v13h-2.8v-8.2l-3.6 6.4h-1.7l-3.6-6.4V21H7z" fill="#FFFFFF"/>
+  <text x="36" y="20" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="bold" fill="#2A4F6F">Супер-мега</text>
+  <text x="137" y="20" font-family="Arial, sans-serif" font-size="11" fill="#778899">сайт</text>
+</svg>

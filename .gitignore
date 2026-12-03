@@ -1,0 +1,4 @@
+log/*.log
+.vscode/*.log
+.DS_Store
+Thumbs.db
