@@ -18,8 +18,8 @@ if ($lines === false || count($lines) === 0) {
 
 $lines = array_reverse($lines);
 ?>
-<p class="log-hint">Всего записей: <?= count($lines) ?>. Сначала новые.</p>
-<ol class="log-list">
+<p>Всего записей: <?= count($lines) ?>. Сначала новые.</p>
+<ol>
 <?php foreach ($lines as $line): ?>
   <?php
     $parts = explode('|', $line, 3);
@@ -33,7 +33,7 @@ $lines = array_reverse($lines);
     <time><?= htmlspecialchars($dt, ENT_QUOTES, 'UTF-8') ?></time> &mdash;
     <code><?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?></code> &rarr;
     <?php if ($ref !== ''): ?>
-      <span class="log-ref"><?= htmlspecialchars($ref, ENT_QUOTES, 'UTF-8') ?></span>
+      <span><?= htmlspecialchars($ref, ENT_QUOTES, 'UTF-8') ?></span>
     <?php else: ?>
       <em>прямой заход</em>
     <?php endif; ?>

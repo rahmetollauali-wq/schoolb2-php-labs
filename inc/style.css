@@ -9,7 +9,7 @@ body {
 #header {
 	border-top: 1px solid #778899;
 	border-bottom: 1px dotted #B2BCC6;
-	height: 3em;
+	height:3em;
 }
 #header .slogan {
 	font: 120% Georgia, "Times New Roman", Times, serif;
@@ -17,7 +17,7 @@ body {
 	background-color: transparent;
 	float: right;
 	width: 300px;
-	text-align: right;
+	text-align:right;
 	margin-right: 2em;
 	margin-top: 0.5em;
 }
@@ -74,46 +74,14 @@ h3 {
 }
 ol li {
 	font-size: 90%;
+	
 }
 #content p, form {
 	font-size: 90%;
-	line-height: 1.6em;
+	line-height: 1.6em; 
 	padding-left: 1.2em;
 }
-.visit-info {
-	clear: both;
-	margin: 0 2em 1em 16em;
-	padding: 0.7em 1em;
-	background: #EEF4FA;
-	border-left: 4px solid #2A4F6F;
-	font-size: 90%;
-	line-height: 1.5em;
-}
-.log-hint {
-	color: #555555;
-	font-style: italic;
-}
-.log-list {
-	font-size: 90%;
-	line-height: 1.6em;
-}
-.log-list li {
-	margin-bottom: 0.55em;
-}
-.log-list time {
-	white-space: nowrap;
-}
-.log-list code {
-	background: #F4F4F4;
-	border-radius: 3px;
-	padding: 1px 4px;
-	word-break: break-all;
-}
-.log-ref {
-	color: #555555;
-	word-break: break-all;
-}
-#footer {
+#footer{
 	clear: both;
 	text-align: center;
 	border-top: 1px dotted #B2BCC6;
@@ -121,19 +89,4 @@ ol li {
 	font: 90% Georgia, "Times New Roman", Times, serif;
 	color: #2A4F6F;
 	background-color: transparent;
-}
-@media (max-width: 700px) {
-	#nav {
-		position: static;
-		width: auto;
-		margin: 1em;
-	}
-	#content,
-	.visit-info {
-		margin-left: 1em;
-		margin-right: 1em;
-	}
-	#header .slogan {
-		display: none;
-	}
 }

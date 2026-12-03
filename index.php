@@ -23,7 +23,6 @@ $lastVisitDisplay = $lastVisit !== '' ? $lastVisit : 'нет данных';
 <head>
   <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" type="text/css" href="inc/style.css" />
 </head>
 
@@ -31,21 +30,20 @@ $lastVisitDisplay = $lastVisit !== '' ? $lastVisit : 'нет данных';
 
   <div id="header">
     <!-- Верхняя часть страницы -->
-    <img src="logo.svg" width="187" height="29" alt="Супер-мега сайт" class="logo" />
     <span class="slogan">обо всём сразу</span>
     <!-- Верхняя часть страницы -->
   </div>
 
-  <div class="visit-info">
-    <?php if ($isFirstVisit): ?>
-      <strong>Спасибо, что зашли на огонек</strong>
-    <?php else: ?>
-      Вы зашли к нам <strong><?= $visitCounter ?></strong>-й раз.<br />
-      Последнее посещение: <?= htmlspecialchars($lastVisitDisplay, ENT_QUOTES, 'UTF-8') ?>
-    <?php endif; ?>
-  </div>
-
   <div id="content">
+    <p>
+      <?php if ($isFirstVisit): ?>
+        <strong>Спасибо, что зашли на огонек</strong>
+      <?php else: ?>
+        Вы зашли к нам <strong><?= $visitCounter ?></strong>-й раз.<br />
+        Последнее посещение: <?= htmlspecialchars($lastVisitDisplay, ENT_QUOTES, 'UTF-8') ?>
+      <?php endif; ?>
+    </p>
+
     <!-- Заголовок -->
     <h1><?= htmlspecialchars($header, ENT_QUOTES, 'UTF-8') ?></h1>
     <!-- Заголовок -->
@@ -68,7 +66,7 @@ $lastVisitDisplay = $lastVisit !== '' ? $lastVisit : 'нет данных';
   </div>
   <div id="footer">
     <!-- Нижняя часть страницы -->
-    &copy; Супер-мега сайт, 2000 &ndash; <?= date('Y') ?>
+    &copy; 2000 &ndash; <?= date('Y') ?>
     <!-- Нижняя часть страницы -->
   </div>
 </body>
