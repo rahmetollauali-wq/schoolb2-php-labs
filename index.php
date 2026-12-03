@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 date_default_timezone_set('Asia/Qyzylorda');
 
+// Страница динамическая: запрещаем браузеру показывать старую копию.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
+
 // Имя файла журнала. Сам файл хранится в папке log.
 define('PATH_LOG', 'path.log');
 
@@ -32,7 +37,7 @@ $lastVisitDisplay = $lastVisit !== '' ? $lastVisit : 'нет данных';
   </div>
 
   <div class="visit-info">
-    <?php if ($visitCounter === 1): ?>
+    <?php if ($isFirstVisit): ?>
       <strong>Спасибо, что зашли на огонек</strong>
     <?php else: ?>
       Вы зашли к нам <strong><?= $visitCounter ?></strong>-й раз.<br />

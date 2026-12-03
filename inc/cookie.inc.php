@@ -1,5 +1,6 @@
 <?php
 // Счётчик посещений: для нового посетителя начинаем с нуля.
+$isFirstVisit = !isset($_COOKIE['visitCounter']);
 $visitCounter = 0;
 
 if (isset($_COOKIE['visitCounter'])) {
